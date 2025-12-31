@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
+import 'package:lottie/lottie.dart';
 import 'package:redcart/loginSystem/loginScreen.dart';
 
 class Introductionscreen extends StatefulWidget {
@@ -17,16 +18,26 @@ class _IntroductionscreenState extends State<Introductionscreen> {
         showSkipButton: true,
         skip: Text("Skip"),
         next: Icon(Icons.arrow_forward_rounded),
-        done: Text("Get Started"),
+        done: Text(
+          "Done",
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            backgroundColor: Colors.red,
+            color: Colors.white,
+          ),
+        ),
         dotsDecorator: DotsDecorator(
           color: Colors.grey,
           activeColor: Colors.black,
         ),
-        onDone: (){
-          Navigator.push((context), MaterialPageRoute(builder: (context) => Loginscreen()));
+        onDone: () {
+          Navigator.push(
+            (context),
+            MaterialPageRoute(builder: (context) => Loginscreen()),
+          );
         },
         pages: getPages(),
-      )
+      ),
     );
   }
 
@@ -42,8 +53,8 @@ class _IntroductionscreenState extends State<Introductionscreen> {
             Text(" to edit a post"),
           ],
         ),
-        image: const Center(child: Icon(Icons.android)),
-      )
+        //image: Center(child: ),
+      ),
     ];
   }
 }
